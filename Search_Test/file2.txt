@@ -1,0 +1,4 @@
+Linux commands are useful.
+Bash scripts automate tasks.
+Linux supports multiple users.
+Text processing is important.

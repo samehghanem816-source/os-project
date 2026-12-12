@@ -1,0 +1,41 @@
+===== PERMISSIONS AND USER/GROUP REPORT =====
+
+Date: Fri Dec 11 02:36:43 AM EET 2026
+
+===== File Permissions =====
+-rw-r----- 1 sameh-ghanem sameh-ghanem 33 Dec 11 01:13 /home/sameh-ghanem/OS_Project/Permissions_Test/test_file.txt
+drwxr-x--- 2 sameh-ghanem sameh-ghanem 4096 Dec 11 01:13 /home/sameh-ghanem/OS_Project/Permissions_Test/test_directory
+
+===== Stat Information =====
+  File: /home/sameh-ghanem/OS_Project/Permissions_Test/test_file.txt
+  Size: 33        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,2	Inode: 1187941     Links: 1
+Access: (0640/-rw-r-----)  Uid: ( 1000/sameh-ghanem)   Gid: ( 1000/sameh-ghanem)
+Access: 2026-12-11 01:13:40.120357189 +0200
+Modify: 2026-12-11 01:13:39.933354717 +0200
+Change: 2026-12-11 02:36:43.113333336 +0200
+ Birth: 2026-12-11 01:13:39.933354717 +0200
+
+===== User Information =====
+sameh-ghanem
+uid=1000(sameh-ghanem) gid=1000(sameh-ghanem) groups=1000(sameh-ghanem),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),111(lpadmin),114(lxd)
+sameh-ghanem adm cdrom sudo dip plugdev users lpadmin lxd
+
+===== User Account =====
+sameh-ghanem:x:1000:1000:sameh ghanem:/home/sameh-ghanem:/bin/bash
+
+===== Group Information =====
+sameh-ghanem:x:1000:
+
+===== Permission Explanation =====
+640 = Owner read/write, group read, others none
+750 = Owner read/write/execute, group read/execute, others none
+
+===== Administration Commands =====
+sudo useradd username
+sudo groupadd groupname
+sudo usermod -aG groupname username
+id username
+getent group groupname
+
+No system users or groups were modified.

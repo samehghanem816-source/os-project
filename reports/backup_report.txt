@@ -1,0 +1,19 @@
+===== BACKUP AND RESTORE REPORT =====
+Backup failed: Source directory does not exist!
+===== BACKUP AND RESTORE REPORT =====
+Backup created: /home/sameh-ghanem/OS_Project/Backups/backup_2026-12-11_19-05-21.tar.gz
+===== BACKUP AND RESTORE REPORT =====
+Backup created: /home/sameh-ghanem/OS_Project/Backups/backup_2026-12-11_19-11-58.tar.gz
+===== BACKUP AND RESTORE REPORT =====
+===== BACKUP AND RESTORE REPORT =====
+===== BACKUP AND RESTORE REPORT =====
+===== BACKUP AND RESTORE REPORT =====
+===== BACKUP AND RESTORE REPORT =====
+===== BACKUP AND RESTORE REPORT =====
+===== BACKUP AND RESTORE REPORT =====
+===== BACKUP AND RESTORE REPORT =====
+Backup created: /home/sameh-ghanem/OS_Project/Backups/backup_2026-12-11_22-10-11.tar.gz
+Restored: Test_Management/file1.txt from /home/sameh-ghanem/OS_Project/Backups/backup_2026-12-11_19-05-21.tar.gz
+===== BACKUP AND RESTORE REPORT =====
+===== BACKUP AND RESTORE REPORT =====
+===== BACKUP AND RESTORE REPORT =====

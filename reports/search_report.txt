@@ -1,0 +1,55 @@
+===== SEARCH AND TEXT PROCESSING REPORT =====
+
+Date: Thu Dec 10 11:22:09 PM EET 2026
+
+===== Find files by name =====
+/home/sameh-ghanem/OS_Project/Search_Test/file1.txt
+
+===== Find text files =====
+/home/sameh-ghanem/OS_Project/Search_Test/file1.txt
+/home/sameh-ghanem/OS_Project/Search_Test/file2.txt
+
+===== Search for Linux =====
+/home/sameh-ghanem/OS_Project/Search_Test/file1.txt:1:Linux is an operating system.
+/home/sameh-ghanem/OS_Project/Search_Test/file1.txt:2:Linux is powerful.
+/home/sameh-ghanem/OS_Project/Search_Test/file1.txt:3:Bash is used in Linux.
+/home/sameh-ghanem/OS_Project/Search_Test/file2.txt:1:Linux commands are useful.
+/home/sameh-ghanem/OS_Project/Search_Test/file2.txt:3:Linux supports multiple users.
+
+===== Head =====
+Linux is an operating system.
+Linux is powerful.
+
+===== Tail =====
+Linux supports multiple users.
+Text processing is important.
+
+===== Sort =====
+Bash is used in Linux.
+Linux is an operating system.
+Linux is powerful.
+Operating systems manage hardware.
+
+===== Sort and Uniq =====
+      1 Bash is used in Linux.
+      1 Linux is an operating system.
+      1 Linux is powerful.
+      1 Operating systems manage hardware.
+
+===== Word Count =====
+  4  17 107 /home/sameh-ghanem/OS_Project/Search_Test/file1.txt
+
+===== Count Linux matching lines =====
+/home/sameh-ghanem/OS_Project/Search_Test/file1.txt:3
+/home/sameh-ghanem/OS_Project/Search_Test/file2.txt:2
+
+===== Count text files =====
+2
+
+===== Pipeline Example =====
+Bash is used in Linux.
+Linux commands are useful.
+Linux is an operating system.
+Linux is powerful.
+Linux supports multiple users.
+

@@ -1,0 +1,4 @@
+Linux is an operating system.
+Linux is powerful.
+Bash is used in Linux.
+Operating systems manage hardware.
