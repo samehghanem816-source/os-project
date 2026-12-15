@@ -164,7 +164,7 @@ find "$PROJECT_DIR" -name "*.txt" | wc -l # return count files
 echo
 echo "===== Pipeline Example ====="
 
-cat "$PROJECT_DIR"/*.txt | grep "Linux" | sort
+cat "$PROJECT_DIR"/*.txt | grep "Linux" | sort # read, filter, sort   #twsel awamer ganb ba3d
 
 {
     echo "===== Pipeline Example ====="
