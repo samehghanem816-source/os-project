@@ -2,25 +2,24 @@
 
 # Script 3: Permissions and User/Group Management
 
-#set -u
 
-PROJECT_DIR="$HOME/OS_Project/Permissions_Test"
-REPORT="$HOME/OS_Project/reports/permissions_report.txt"
+PROJECT_DIR="$HOME/OS_Project/Permissions_Test" # work folder
+REPORT="$HOME/OS_Project/reports/permissions_report.txt"# report path
 
-mkdir -p "$PROJECT_DIR" "$HOME/OS_Project/reports"
+mkdir -p "$PROJECT_DIR" "$HOME/OS_Project/reports" # -p: no error
 
 echo "===== Permissions and User/Group Management ====="
 
 # Create test files and directories
-if [ ! -f "$PROJECT_DIR/test_file.txt" ]; then
-    echo "This is a permissions test file." > "$PROJECT_DIR/test_file.txt"
+if [ ! -f "$PROJECT_DIR/test_file.txt" ]; then # condition: file missing
+    echo "This is a permissions test file." > "$PROJECT_DIR/test_file.txt"  # write into file
 fi
 
-if [ ! -d "$PROJECT_DIR/test_directory" ]; then
-    mkdir "$PROJECT_DIR/test_directory"
+if [ ! -d "$PROJECT_DIR/test_directory" ]; then # condition: no folder
+    mkdir "$PROJECT_DIR/test_directory" # create folder
 fi
 
-if [ ! -f "$PROJECT_DIR/test_directory/inside.txt" ]; then
+if [ ! -f "$PROJECT_DIR/test_directory/inside.txt" ]; then # condition: no folder
     echo "This file is inside the test directory." > "$PROJECT_DIR/test_directory/inside.txt"
 fi
 
@@ -28,14 +27,14 @@ fi
 echo
 echo "===== Original Permissions ====="
 
-ls -l "$PROJECT_DIR"
-ls -ld "$PROJECT_DIR/test_directory"
+ls -l "$PROJECT_DIR" # list with permissions detailss
+ls -ld "$PROJECT_DIR/test_directory"  # -d: folder itself see folder not inside it
 
 # Change file permissions using chmod
 echo
 echo "===== Changing File Permissions ====="
 
-chmod 640 "$PROJECT_DIR/test_file.txt"
+chmod 640 "$PROJECT_DIR/test_file.txt"# owner read write group read other no thing
 
 echo "Permissions changed to 640."
 ls -l "$PROJECT_DIR/test_file.txt"
@@ -44,23 +43,16 @@ ls -l "$PROJECT_DIR/test_file.txt"
 echo
 echo "===== Changing Directory Permissions ====="
 
-chmod 750 "$PROJECT_DIR/test_directory"
+chmod 750 "$PROJECT_DIR/test_directory"# owner read write implement group read  implement other imp. implement
 
 echo "Directory permissions changed to 750."
 ls -ld "$PROJECT_DIR/test_directory"
 
-# Display permissions using stat
-#echo
-#echo "===== Stat Information ====="
-
-#stat "$PROJECT_DIR/test_file.txt"
-
-# Display user information
 echo
 echo "===== User Information ====="
 
 echo "Current username:"
-whoami
+whoami   # print name
 
 echo
 echo "User ID and Group ID:"
@@ -74,13 +66,13 @@ groups
 echo
 echo "===== User Account Information ====="
 #Command Substitution
-getent passwd "$(whoami)"
+getent passwd "$(whoami)" # account details
 
 # Display group information
 echo
 echo "===== Group Information ====="
 
-getent group "$(id -gn)"
+getent group "$(id -gn)" # show data Primary Group 
 
 # Explain permission values
 echo
@@ -113,7 +105,7 @@ echo "Create group command:"
 echo "sudo groupadd groupname"
 
 echo "Add user to group command:"
-echo "sudo usermod -aG groupname username"
+echo "sudo usermod -aG groupname username"#Supplementary Groups
 
 echo "Display user information command:"
 echo "id username"
