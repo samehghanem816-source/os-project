@@ -1,20 +1,22 @@
 #!/bin/bash
-
+# shebang 
 # Script 1: File and Directory Management
 
-PROJECT="$HOME/OS_Project"
+PROJECT="$HOME/OS_Project" # $HOME = user folder --> home de path home directory 
 SOURCE="$PROJECT/Source"
 DESTINATION="$PROJECT/Destination"
 DOCUMENTS="$PROJECT/Documents"
 
 # Create main project directory and subdirectories
-mkdir -p "$SOURCE" "$DESTINATION" "$DOCUMENTS"
-#mkdir -p "$PROJECT"/{Source,Destination,Documents}
+# mkdir-->make directory 
+mkdir -p "$SOURCE" "$DESTINATION" "$DOCUMENTS" # -p = no error if exists -->p =parent 
+#mkdir -p "$PROJECT"/{Source,Destination,Documents} 
 echo "===== FILE MANAGEMENT SYSTEM ====="
 
 # Create sample files if they do not already exist
-if [ ! -f "$SOURCE/sample1.txt" ]; then
-    echo "This is sample file 1." > "$SOURCE/sample1.txt"
+if [ ! -f "$SOURCE/sample1.txt" ]; then # condition: file missing
+# -f -->Dawar 3la filels 
+    echo "This is sample file 1." > "$SOURCE/sample1.txt"  # write into file
 fi
 
 if [ ! -f "$SOURCE/sample2.txt" ]; then
@@ -31,29 +33,31 @@ fi
 
 echo
 echo "Project structure initialized successfully!"
-echo "Main directory: $PROJECT"
+echo "Main directory: $PROJECT" # print the variable
 
 # Display directory structure
 show_structure() {
     echo
     echo "===== DIRECTORY STRUCTURE ====="
 
-    find "$PROJECT" -print
+    find "$PROJECT"  
 }
 # Copy a file
 copy_file() {
-    read -p "Enter source file name: " filename
+    read -p "Enter source file name: " filename # read input
 
-    source_file="$SOURCE/$filename"
+    source_file="$SOURCE/$filename"  # build path 
     destination_file="$DESTINATION/$filename"
 
-    if [ -f "$source_file" ]; then
-        if [ -e "$destination_file" ]; then
+    if [ -f "$source_file" ]; then  # condition: file exists
+        if [ -e "$destination_file" ]; then  # condition: name exists
+        # -e -->Dawar 3la filels,diectory we ay types 
             echo "Destination file already exists!"
         else
-            cp "$source_file" "$destination_file"
+            cp "$source_file" "$destination_file"  # copy
 
-            if [ $? -eq 0 ]; then
+
+            if [ $? -eq 0 ]; then # = success?
                 echo "File copied successfully!"
             else
                 echo "Copy failed!"
@@ -68,16 +72,17 @@ copy_file() {
 move_file() {
     read -p "Enter file name to move: " filename
 
-    source_file="$SOURCE/$filename"
+    source_file="$SOURCE/$filename" # build path
     destination_file="$DESTINATION/$filename"
 
-    if [ -f "$source_file" ]; then
+    if [ -f "$source_file" ]; then #condition: file exists
+
         if [ -e "$destination_file" ]; then
             echo "Destination file already exists!"
         else
-            mv "$source_file" "$destination_file"
+            mv "$source_file" "$destination_file" # move
 
-            if [ $? -eq 0 ]; then
+            if [ $? -eq 0 ]; then # $? = success?
                 echo "File moved successfully!"
             else
                 echo "Move failed!"
@@ -100,7 +105,7 @@ rename_file() {
         if [ -e "$new_path" ]; then
             echo "New file name already exists!"
         else
-            mv "$old_path" "$new_path"
+            mv "$old_path" "$new_path" # rename
 
             if [ $? -eq 0 ]; then
                 echo "File renamed successfully!"
@@ -120,7 +125,7 @@ delete_test_file() {
     if [ -f "$test_file" ]; then
         read -p "Are you sure you want to delete the test file? (y/n): " confirm
 
-        if [ "$confirm" = "y" ]; then
+        if [ "$confirm" = "y" ]; then # compare text
             rm "$test_file"
 
             if [ $? -eq 0 ]; then
@@ -141,7 +146,7 @@ show_paths() {
     echo
     echo "===== PATH DEMONSTRATION ====="
 
-    echo "Absolute path:"
+    echo "Absolute path:" #root 
     echo "$SOURCE/sample1.txt"
 
     echo
@@ -150,8 +155,9 @@ show_paths() {
 
     echo
     echo "Current project directory:"
-    cd "$PROJECT" || return
-    pwd
+    cd "$PROJECT" || return 
+    pwd  # current path
+
 }
 
 # Display file information
@@ -161,8 +167,8 @@ file_information() {
     file_path="$SOURCE/$filename"
 
     if [ -f "$file_path" ]; then
-        ls -lh "$file_path"
-       # stat "$file_path"
+        ls -lh "$file_path" # l = details, h = size
+
     else
         echo "File not found!"
     fi
@@ -194,7 +200,7 @@ do
             if [ -e "$SOURCE/$filename" ]; then
                 echo "File already exists!"
             else
-                touch "$SOURCE/$filename"
+                touch "$SOURCE/$filename" # empty file
 
                 if [ $? -eq 0 ]; then
                     echo "File created successfully!"
@@ -207,13 +213,13 @@ do
         2)
             read -p "Enter directory name: " dirname
 
-            if [ -d "$PROJECT/$dirname" ]; then
+            if [ -d "$PROJECT/$dirname" ]; then # condition: directory
                 echo "Directory already exists!"
             else
                 mkdir "$PROJECT/$dirname"
 
                 if [ $? -eq 0 ]; then
-                    echo "Directory created successfully!"
+                    echo "Directory created successfully!" # $? = success?
                 else
                     echo "Directory creation failed!"
                 fi
@@ -249,11 +255,11 @@ do
             ;;
 
         10)
-            echo "Exiting File Management System..."
+            echo "Exiting File Management System..."   # leave the loop
             break
             ;;
 
-        *)
+        *)# wrong choice
             echo "Invalid choice! Please try again."
             ;;
     esac
