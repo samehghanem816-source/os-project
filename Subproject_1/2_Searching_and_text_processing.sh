@@ -2,16 +2,15 @@
 
 # Script 2: Searching and Text Processing
 
-#set -u
+PROJECT_DIR="$HOME/OS_Project/Search_Test" # work folder
+REPORT="$HOME/OS_Project/reports/search_report.txt"  # report path
 
-PROJECT_DIR="$HOME/OS_Project/Search_Test"
-REPORT="$HOME/OS_Project/reports/search_report.txt"
-
-mkdir -p "$PROJECT_DIR" "$HOME/OS_Project/reports"
+mkdir -p "$PROJECT_DIR" "$HOME/OS_Project/reports"  # -p: no error
 
 echo "===== Searching and Text Processing ====="
 
 # Create sample text files
+#  heredoc: write file
 cat > "$PROJECT_DIR/file1.txt" << EOF
 Linux is an operating system.
 Linux is powerful.
@@ -37,15 +36,15 @@ EOF
 {
     echo "===== SEARCH AND TEXT PROCESSING REPORT =====" 
     echo
-    echo "Date: $(date)"
+    echo "Date: $(date)" # run date here
     echo
-} > "$REPORT"
+} > "$REPORT"  # block: overwrite
 
 # Search for files by name
 echo
 echo "===== Find files by name ====="
 
-find "$PROJECT_DIR" -name "file1.txt"
+find "$PROJECT_DIR" -name "file1.txt" # find by name
 
 {
     echo "===== Find files by name ====="
@@ -57,7 +56,7 @@ find "$PROJECT_DIR" -name "file1.txt"
 echo
 echo "===== Find text files ====="
 
-find "$PROJECT_DIR" -name "*.txt"
+find "$PROJECT_DIR" -name "*.txt" # all .txt files
 
 {
     echo "===== Find text files ====="
@@ -69,7 +68,7 @@ find "$PROJECT_DIR" -name "*.txt"
 echo
 echo "===== Search for Linux ====="
 
-grep -n "Linux" "$PROJECT_DIR"/*.txt
+grep -n "Linux" "$PROJECT_DIR"/*.txt # search + line number
 
 {
     echo "===== Search for Linux ====="
@@ -81,7 +80,7 @@ grep -n "Linux" "$PROJECT_DIR"/*.txt
 echo
 echo "===== Head ====="
 
-head -n 2 "$PROJECT_DIR/file1.txt"
+head -n 2 "$PROJECT_DIR/file1.txt" # first 2 lines
 
 {
     echo "===== Head ====="
@@ -93,7 +92,7 @@ head -n 2 "$PROJECT_DIR/file1.txt"
 echo
 echo "===== Tail ====="
 
-tail -n 2 "$PROJECT_DIR/file2.txt"
+tail -n 2 "$PROJECT_DIR/file2.txt"  # last 2 lines
 
 {
     echo "===== Tail ====="
@@ -105,7 +104,7 @@ tail -n 2 "$PROJECT_DIR/file2.txt"
 echo
 echo "===== Sort ====="
 
-sort "$PROJECT_DIR/file1.txt"
+sort "$PROJECT_DIR/file1.txt" # sort lines
 
 {
     echo "===== Sort ====="
@@ -117,7 +116,7 @@ sort "$PROJECT_DIR/file1.txt"
 echo
 echo "===== Sort and Uniq ====="
 
-sort "$PROJECT_DIR/file1.txt" | uniq -c 
+sort "$PROJECT_DIR/file1.txt" | uniq -c #uniq remove similar c count,range num w each 
 
 {
     echo "===== Sort and Uniq ====="
@@ -129,7 +128,7 @@ sort "$PROJECT_DIR/file1.txt" | uniq -c
 echo
 echo "===== Word Count ====="
 
-wc "$PROJECT_DIR/file1.txt"
+wc "$PROJECT_DIR/file1.txt" # lines, words, bytes
 
 {
     echo "===== Word Count ====="
@@ -141,7 +140,7 @@ wc "$PROJECT_DIR/file1.txt"
 echo
 echo "===== Count Linux matching lines ====="
 
-grep -c "Linux" "$PROJECT_DIR"/*.txt
+grep -c "Linux" "$PROJECT_DIR"/*.txt # search about txt in file print lines in
 
 {
     echo "===== Count Linux matching lines ====="
@@ -153,7 +152,7 @@ grep -c "Linux" "$PROJECT_DIR"/*.txt
 echo
 echo "===== Count text files ====="
 
-find "$PROJECT_DIR" -name "*.txt" | wc -l
+find "$PROJECT_DIR" -name "*.txt" | wc -l # return count files
 
 {
     echo "===== Count text files ====="
