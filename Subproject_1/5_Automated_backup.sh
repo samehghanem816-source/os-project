@@ -16,7 +16,7 @@ echo "===== BACKUP AND RESTORE REPORT =====" >> "$REPORT"
 prepare_test_directory() {
     mkdir -p "$SOURCE" #test_menagement 
 
-    if [ ! -f "$SOURCE/file1.txt" ]; then
+    if [ ! -f "$SOURCE/file1.txt" ]; then # condition: file missing
         echo "This is test file 1" > "$SOURCE/file1.txt"
     fi
 
@@ -30,16 +30,16 @@ prepare_test_directory() {
 create_backup() {
     if [ -d "$SOURCE" ]; then
 
-        BACKUP_NAME="backup_$(date +%Y-%m-%d_%H-%M-%S).tar.gz"
+        BACKUP_NAME="backup_$(date +%Y-%m-%d_%H-%M-%S).tar.gz"  #  implement date time,name with specific way
         BACKUP_PATH="$BACKUP_DIR/$BACKUP_NAME"
 
         counter=1
-        while [ -e "$BACKUP_PATH" ]; do
+        while [ -e "$BACKUP_PATH" ]; do# name taken? retry loop beyfdal mkamel l had ma 2 ysed
             BACKUP_NAME="backup_$(date +%Y-%m-%d_%H-%M-%S)_$counter.tar.gz"
             BACKUP_PATH="$BACKUP_DIR/$BACKUP_NAME"
             counter=$((counter + 1))
         done
-
+# tar: c=create, z=gzip, f=file, -C=enter folder first
         if tar -czf "$BACKUP_PATH" \
             -C "$(dirname "$SOURCE")" \
             "$(basename "$SOURCE")"; then
@@ -49,7 +49,7 @@ create_backup() {
             echo "Backup created: $BACKUP_PATH" >> "$REPORT"
         else
             echo "Backup failed!"
-            rm -f "$BACKUP_PATH"
+            rm -f "$BACKUP_PATH" # delete 
             echo "Backup failed!" >> "$REPORT"
         fi
 
@@ -62,11 +62,11 @@ create_backup() {
 list_backups() {
     echo
     echo "Available backups:"
-    ls -lh "$BACKUP_DIR"
+    ls -lh "$BACKUP_DIR" # print list long foemat readable_human 
 }
 
 restore_backup() {
-    backups=("$BACKUP_DIR"/backup_*.tar.gz)
+    backups=("$BACKUP_DIR"/backup_*.tar.gz)  # array 
 
     if [ ! -f "${backups[0]}" ]; then
         echo "No backups available!"
@@ -75,23 +75,23 @@ restore_backup() {
     fi
 
     echo "Choose a backup to restore:"
-    select backup in "${backups[@]}"; do
-        if [ -n "$backup" ]; then
+    select backup in "${backups[@]}"; do  # first element in array to sure all copies have one group
+        if [ -n "$backup" ]; then  # not empty
 
-            mapfile -t files < <(tar -tzf "$backup" | grep -v '/$')
+            mapfile -t files < <(tar -tzf "$backup" | grep -v '/$') # list files into array
 
-            if [ ${#files[@]} -eq 0 ]; then
+            if [ ${#files[@]} -eq 0 ]; then 
                 echo "No files found in this backup!"
                 break
             fi
 
             echo "Choose a file to restore:"
-            select selected_file in "${files[@]}"; do
+            select selected_file in "${files[@]}"; do# sure that copies have files
                 if [ -n "$selected_file" ]; then
 
                     mkdir -p "$RESTORE_DIR"
 
-                    if tar -xzf "$backup" -C "$RESTORE_DIR" "$selected_file"; then
+                    if tar -xzf "$backup" -C "$RESTORE_DIR" "$selected_file"; then # x=extract one file in folder
                         echo "Restore completed successfully!"
                         echo "Restored file: $selected_file"
                         echo "Restored in: $RESTORE_DIR"
